@@ -1,0 +1,52 @@
+name: SparkKey
+options:
+  bundleIdPrefix: com.sparkkey
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+packages:
+  AICore:
+    path: Packages/AICore
+
+targets:
+  SparkKeyApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sparkkey.aikeyboard
+        PRODUCT_NAME: SparkKey
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/SparkKeyApp.entitlements
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: AICore
+      - target: SparkKeyKeyboard
+        embed: true
+
+  SparkKeyKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sparkkey.aikeyboard.keyboard
+        PRODUCT_NAME: SparkKeyKeyboard
+        INFOPLIST_FILE: KeyboardExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KeyboardExtension/KeyboardExtension.entitlements
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: YES
+    dependencies:
+      - package: AICore
